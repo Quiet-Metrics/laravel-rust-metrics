@@ -13,7 +13,7 @@ jobs:
         rust: ["1.99", stable]
     name: "Rust ${{ matrix.rust }}"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: rustup toolchain install ${{ matrix.rust }} --profile minimal --component clippy,rustfmt
       - run: rustup default ${{ matrix.rust }}
       - run: cargo fmt --check
