@@ -213,6 +213,10 @@ cargo test
 
 The suite runs the vectors shared with the PHP SDK (`tests/fixtures/contract.json`), and the package inside a Laravel Rust application against a local capture server.
 
+## Security
+
+Found a flaw? Report it privately: see [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT. A [QuietSystems](https://quietsystems.dev) product for [Quiet Metrics](https://quietmetrics.dev).

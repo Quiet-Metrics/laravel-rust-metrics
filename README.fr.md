@@ -213,6 +213,10 @@ cargo test
 
 La suite rejoue les vecteurs communs avec le SDK PHP (`tests/fixtures/contract.json`), puis le paquet dans une application Laravel Rust, contre un serveur de capture local.
 
+## Sécurité
+
+Une faille à signaler ? En privé, comme l'explique [SECURITY.md](SECURITY.md).
+
 ## Licence
 
 MIT. Un produit [QuietSystems](https://quietsystems.dev) pour [Quiet Metrics](https://quietmetrics.dev).

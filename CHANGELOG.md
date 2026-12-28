@@ -3,6 +3,11 @@
 All notable changes to `quiet-metrics-laravel` are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [SemVer](https://semver.org).
 
+## [Unreleased]
+
+### Added
+- **A security policy** ([SECURITY.md](SECURITY.md)): how to report a flaw privately.
+
 ## [0.1.0] - 2026-12-28
 
 First release, for Laravel Rust 0.7. The framework is in beta: a 0.x release may break the packages built on it.

@@ -13,7 +13,8 @@ jobs:
         rust: ["1.99", stable]
     name: "Rust ${{ matrix.rust }}"
     steps:
-      - uses: actions/checkout@v4
+      # Empreinte complète, jamais une étiquette : une étiquette se déplace.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: rustup toolchain install ${{ matrix.rust }} --profile minimal --component clippy,rustfmt
       - run: rustup default ${{ matrix.rust }}
       - run: cargo fmt --check
