@@ -1,0 +1,21 @@
+name: Tests
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  cargo:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # La version minimale annoncée par Cargo.toml, et la dernière stable.
+        rust: ["1.99", stable]
+    name: "Rust ${{ matrix.rust }}"
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install ${{ matrix.rust }} --profile minimal --component clippy,rustfmt
+      - run: rustup default ${{ matrix.rust }}
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test

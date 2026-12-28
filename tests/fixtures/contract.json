@@ -1,0 +1,275 @@
+{
+    "_about": "Expected values computed by quiet-metrics/php-metrics. Generated: do not edit by hand.",
+    "constants": {
+        "opt_out_marker": "qm_ignore",
+        "opt_out_lifetime": 157680000,
+        "visit_marker": "qm_visit",
+        "visit_lifetime": 600,
+        "forwarded_query_params": [
+            "utm_source",
+            "utm_medium",
+            "utm_campaign",
+            "ref"
+        ],
+        "site_verification_path": "/.well-known/quietmetrics.json",
+        "default_endpoint": "https://quietmetrics.dev/api/v1/collect"
+    },
+    "minimize_url": [
+        {
+            "in": "https://monsite.fr",
+            "out": "https://monsite.fr/"
+        },
+        {
+            "in": "https://monsite.fr/",
+            "out": "https://monsite.fr/"
+        },
+        {
+            "in": "https://monsite.fr/tarifs?utm_source=lettre&token=abc&ref=x%20y#merci",
+            "out": "https://monsite.fr/tarifs?utm_source=lettre&ref=x%20y"
+        },
+        {
+            "in": "https://user:pass@monsite.fr:8443/a%20b?q=1",
+            "out": "https://monsite.fr:8443/a%20b"
+        },
+        {
+            "in": "https://monsite.fr/?utm%5Fsource=a&utm_source[]=b&utm_medium",
+            "out": "https://monsite.fr/?utm%5Fsource=a&utm_medium"
+        },
+        {
+            "in": "https://monsite.fr/p?&&utm_campaign=%C3%A9t%C3%A9&utm_source=b&utm_source=c",
+            "out": "https://monsite.fr/p?utm_campaign=%C3%A9t%C3%A9&utm_source=b&utm_source=c"
+        },
+        {
+            "in": "http://localhost:8000/x?email=a%40b.fr",
+            "out": "http://localhost:8000/x"
+        },
+        {
+            "in": "https://monsite.fr?ref=nl",
+            "out": "https://monsite.fr/?ref=nl"
+        },
+        {
+            "in": "/tarifs",
+            "out": null
+        },
+        {
+            "in": "",
+            "out": null
+        },
+        {
+            "in": "//monsite.fr/a",
+            "out": null
+        },
+        {
+            "in": "http:///x",
+            "out": null
+        },
+        {
+            "in": "https://monsite.fr/caf%C3%A9/?utm_content=1&utm_term=2",
+            "out": "https://monsite.fr/caf%C3%A9/"
+        },
+        {
+            "in": "https://[::1]:8080/a?ref=1",
+            "out": "https://[::1]:8080/a?ref=1"
+        }
+    ],
+    "minimize_referrer": [
+        {
+            "in": "https://www.google.com/search?q=secret",
+            "out": "https://www.google.com/"
+        },
+        {
+            "in": "http://exemple.fr:81/a#b",
+            "out": "http://exemple.fr:81/"
+        },
+        {
+            "in": "android-app://com.google.android.gm/x",
+            "out": "android-app://com.google.android.gm/"
+        },
+        {
+            "in": "",
+            "out": null
+        },
+        {
+            "in": "about:blank",
+            "out": null
+        },
+        {
+            "in": "/interne",
+            "out": null
+        }
+    ],
+    "is_html_page_response": [
+        {
+            "method": "GET",
+            "status": 200,
+            "content_type": "text/html; charset=UTF-8",
+            "disposition": null,
+            "out": true
+        },
+        {
+            "method": "GET",
+            "status": 200,
+            "content_type": "TEXT/HTML",
+            "disposition": null,
+            "out": true
+        },
+        {
+            "method": "GET",
+            "status": 404,
+            "content_type": "text/html",
+            "disposition": null,
+            "out": true
+        },
+        {
+            "method": "GET",
+            "status": 500,
+            "content_type": "application/xhtml+xml",
+            "disposition": null,
+            "out": true
+        },
+        {
+            "method": "GET",
+            "status": 302,
+            "content_type": "text/html",
+            "disposition": null,
+            "out": false
+        },
+        {
+            "method": "GET",
+            "status": 304,
+            "content_type": "text/html",
+            "disposition": null,
+            "out": false
+        },
+        {
+            "method": "GET",
+            "status": 204,
+            "content_type": "text/html",
+            "disposition": null,
+            "out": false
+        },
+        {
+            "method": "GET",
+            "status": 205,
+            "content_type": "text/html",
+            "disposition": null,
+            "out": false
+        },
+        {
+            "method": "GET",
+            "status": 200,
+            "content_type": "application/json",
+            "disposition": null,
+            "out": false
+        },
+        {
+            "method": "GET",
+            "status": 200,
+            "content_type": null,
+            "disposition": null,
+            "out": false
+        },
+        {
+            "method": "GET",
+            "status": 200,
+            "content_type": "text/html",
+            "disposition": "attachment; filename=a.html",
+            "out": false
+        },
+        {
+            "method": "GET",
+            "status": 200,
+            "content_type": "text/html",
+            "disposition": "inline",
+            "out": true
+        },
+        {
+            "method": "HEAD",
+            "status": 200,
+            "content_type": "text/html",
+            "disposition": null,
+            "out": false
+        },
+        {
+            "method": "POST",
+            "status": 200,
+            "content_type": "text/html",
+            "disposition": null,
+            "out": false
+        }
+    ],
+    "announces_prefetch": [
+        {
+            "in": null,
+            "out": false
+        },
+        {
+            "in": "",
+            "out": false
+        },
+        {
+            "in": "prefetch",
+            "out": true
+        },
+        {
+            "in": "prefetch;prerender",
+            "out": true
+        },
+        {
+            "in": "Prerender",
+            "out": true
+        },
+        {
+            "in": "preview",
+            "out": false
+        },
+        {
+            "in": "navigate",
+            "out": false
+        }
+    ],
+    "opt_out_signal": [
+        {
+            "in": null,
+            "out": null
+        },
+        {
+            "in": "",
+            "out": null
+        },
+        {
+            "in": "1",
+            "out": true
+        },
+        {
+            "in": "0",
+            "out": false
+        },
+        {
+            "in": "2",
+            "out": null
+        },
+        {
+            "in": "true",
+            "out": null
+        }
+    ],
+    "signature": {
+        "secret": "qm_sec_contract",
+        "timestamp": "1798459200",
+        "body": "{\"k\":\"qm_pub_contract\",\"t\":\"pageview\",\"u\":\"https://monsite.fr/é\",\"ts\":1798459200}",
+        "out": "b6646fa9e49fe9c4d461b148fc3eba83682ea79b17310f415d4f07516f18ead7"
+    },
+    "site_verification": {
+        "secret": "qm_sec_contract",
+        "out": "{\"site_verification\":[\"140874789fb8d18204e8e688abcd2f4b3dfd30c5c4f2cdc19e31c17b01e7af0a\"]}"
+    },
+    "proof": {
+        "secret": "qm_sec_contract",
+        "public_key": "qm_pub_contract",
+        "timestamp": "1798459200",
+        "nonce": "0123456789abcdef",
+        "token": "1798459200.0123456789abcdef.cd468d6544981db74d8575a0f4e4e854",
+        "tag": "<script defer src=\"https://quietmetrics.dev/qm.js\" data-site=\"qm_pub_contract\" data-mode=\"confirm\" data-proof=\"1798459200.0123456789abcdef.cd468d6544981db74d8575a0f4e4e854\"></script>"
+    }
+}
